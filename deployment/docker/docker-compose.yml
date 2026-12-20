@@ -1,0 +1,60 @@
+# Optional infrastructure for ARENA X local/staging use.
+# The application itself can also run directly on the host (recommended on a VPS).
+#   docker compose -f deployment/docker/docker-compose.yml up -d
+# Then set DB_HOST/REDIS_HOST to 127.0.0.1 in backend/.env.
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: arena-x-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: arena_x
+      MYSQL_USER: arena_x
+      MYSQL_PASSWORD: arena_x_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_secret"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: arena-x-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  statistics:
+    build:
+      context: ../../services/statistics
+    container_name: arena-x-stats
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: sqlite:////app/data/stats.db
+      API_TOKEN: change-me
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8001:8001"
+    volumes:
+      - stats-data:/app/data
+
+volumes:
+  mysql-data:
+  redis-data:
+  stats-data:

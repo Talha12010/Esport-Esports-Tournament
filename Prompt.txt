@@ -1,0 +1,1765 @@
+# MASTER DEVELOPMENT PROMPT: ARENA X
+## Professional Esports Tournament, League & Gaming Competition Management SaaS
+
+Build a complete, production-ready esports tournament management platform named ARENA X.
+
+This is a large-scale, multi-user, multi-game esports competition ecosystem. It must support tournament creation, registration, teams, players, match scheduling, automated brackets, live scoreboards, referee operations, result verification, rankings, prize pools, payments, streaming, sponsorships, analytics, and administration.
+
+This is NOT a simple tournament registration website.
+
+Build a complete working platform with real backend functionality, a normalized SQL database, secure APIs, a modern frontend, and background processing.
+
+Do not use AI features. All platform functionality must be implemented using conventional software engineering, algorithms, APIs, database operations, and automation.
+
+---
+
+# PART 1: TECHNOLOGY STACK
+
+Use the following technologies.
+
+## Frontend
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- React Router
+- TanStack Query
+- Axios
+- Recharts
+- React Hook Form
+- Zod
+- Socket.IO client or Laravel Echo
+
+## Main Backend
+- Laravel, latest stable version
+- PHP
+- Laravel Sanctum
+- RESTful API architecture
+- Laravel Events and Listeners
+- Laravel Queues and Jobs
+- Laravel Notifications
+- Laravel Scheduler
+- Laravel Policies and Gates
+
+## Additional Services
+- Python 3.12+
+- FastAPI for optional game statistics ingestion and data processing services
+- WebSockets for live match updates
+- Redis for caching and background queues
+
+## Database
+- MySQL 8
+- Proper relational database design
+- Database migrations
+- Foreign keys
+- Indexes
+- Transactions
+- Database seeders
+
+## Infrastructure
+- Nginx
+- Ubuntu VPS deployment
+- Supervisor
+- Redis
+- Cloud object storage for screenshots and media
+- Docker support as an optional deployment method
+
+IMPORTANT:
+Laravel must remain the primary business backend. Python should only be used where it provides a clear technical benefit. Do not unnecessarily duplicate backend functionality.
+
+Do not require paid services for the core platform to operate.
+
+---
+
+# PART 2: USER ROLES AND PERMISSIONS
+
+Implement a comprehensive role-based permission system.
+
+## 1. Super Administrator
+
+Full platform control:
+
+- Manage users.
+- Manage games.
+- Manage tournaments.
+- Manage organizers.
+- Manage teams.
+- Manage subscriptions.
+- Manage payments.
+- Manage platform revenue.
+- Manage advertisements.
+- Manage sponsors.
+- Manage disputes.
+- Manage reports.
+- Configure platform settings.
+- Manage administrator permissions.
+- View audit logs.
+- Suspend or restore accounts.
+- Configure global competition rules.
+
+## 2. Platform Administrator
+
+- Manage tournaments.
+- Manage users.
+- Review tournament applications.
+- Handle reports.
+- Manage platform content.
+- Monitor competition activities.
+
+## 3. Tournament Organizer
+
+- Create tournaments.
+- Configure tournament rules.
+- Set entry requirements.
+- Set registration limits.
+- Approve or reject participants.
+- Generate brackets.
+- Schedule matches.
+- Assign referees.
+- Publish results.
+- Manage prize pools.
+- View tournament analytics.
+- Manage sponsors.
+- Communicate with participants.
+
+## 4. Referee / Match Official
+
+- View assigned matches.
+- Verify player identities.
+- Record match results.
+- Review submitted evidence.
+- Approve or reject results.
+- Handle disputes.
+- Submit referee reports.
+- Flag suspicious competition activity.
+
+## 5. Team Owner / Captain
+
+- Create a team.
+- Manage team information.
+- Invite players.
+- Remove players.
+- Approve player applications.
+- Register the team for tournaments.
+- Manage team roster.
+- View team statistics.
+- Submit match results.
+- Manage team achievements.
+
+## 6. Player
+
+- Create a player profile.
+- Join teams.
+- Apply to teams.
+- Register for solo competitions.
+- View upcoming matches.
+- Submit match evidence.
+- View personal statistics.
+- Track tournament history.
+- View rankings.
+- Receive notifications.
+
+## 7. Spectator
+
+- Browse tournaments.
+- View live brackets.
+- View match schedules.
+- Follow teams and players.
+- View live scoreboards.
+- View leaderboards.
+- View tournament results.
+- Follow favorite competitions.
+
+## 8. Sponsor
+
+- Create sponsor profiles.
+- Submit sponsorship applications.
+- View sponsorship opportunities.
+- Manage approved sponsorship campaigns.
+- View campaign analytics.
+
+Implement granular permissions so each role can only perform authorized actions.
+
+---
+
+# PART 3: PUBLIC WEBSITE
+
+Create a complete professional esports website.
+
+## Homepage
+
+Include:
+
+- Hero section.
+- Featured tournaments.
+- Upcoming tournaments.
+- Live matches.
+- Recently completed tournaments.
+- Popular games.
+- Top-ranked teams.
+- Top-ranked players.
+- Recent esports news.
+- Sponsor showcase.
+- Community statistics.
+- Registration call to action.
+
+Display real database information.
+
+## Explore Tournaments
+
+Create tournament discovery with:
+
+- Search.
+- Game filters.
+- Region filters.
+- Platform filters.
+- Tournament type.
+- Entry fee.
+- Prize pool.
+- Registration status.
+- Tournament date.
+- Competition format.
+
+Tournament cards should display:
+
+- Tournament name.
+- Game logo.
+- Organizer.
+- Prize pool.
+- Registered participants.
+- Maximum slots.
+- Registration deadline.
+- Tournament starting date.
+- Competition format.
+- Status.
+
+## Game Directory
+
+Create a dedicated page for each supported game.
+
+Each game page should show:
+
+- Game description.
+- Game logo.
+- Available tournaments.
+- Top players.
+- Top teams.
+- Game-specific leaderboards.
+- Competition formats.
+- Recent match results.
+
+Administrators must be able to add games without changing source code.
+
+---
+
+# PART 4: GAME MANAGEMENT SYSTEM
+
+Build a configurable game management module.
+
+Initial games:
+
+- PUBG Mobile.
+- PUBG PC.
+- Valorant.
+- Counter-Strike 2.
+- Dota 2.
+- Mobile Legends.
+- Free Fire.
+- Call of Duty.
+- Fortnite.
+- Other custom games.
+
+Each game must have configurable:
+
+- Game name.
+- Logo.
+- Banner.
+- Description.
+- Supported platforms.
+- Team size.
+- Player positions.
+- Match types.
+- Scoring configuration.
+- Available tournament formats.
+- Game-specific registration fields.
+
+## Game-specific configurations
+
+For battle royale games:
+- Placement points.
+- Elimination points.
+- Total match points.
+- Number of rounds.
+- Team placement.
+- Match ranking.
+
+For tactical shooter games:
+- Maps.
+- Rounds.
+- Match wins.
+- Game scores.
+- Best-of-three or best-of-five formats.
+- Map bans and picks.
+
+For MOBA games:
+- Match wins.
+- Series score.
+- Game duration.
+- Map or arena information.
+- Best-of-three or best-of-five.
+
+Make the scoring engine configurable instead of hardcoding one game's rules.
+
+Do not claim automatic integration with game servers where official APIs are unavailable. Provide manual result submission and authorized API integration options.
+
+---
+
+# PART 5: PLAYER MANAGEMENT
+
+Create complete player accounts and profiles.
+
+## Player registration
+
+Fields:
+
+- Full name.
+- Username.
+- Email.
+- Password.
+- Country.
+- Region.
+- Date of birth.
+- Profile picture.
+- Preferred game.
+- Gaming platform.
+- In-game username.
+- In-game player ID.
+- Social media links.
+
+## Player dashboard
+
+Display:
+
+- Profile overview.
+- Current team.
+- Upcoming matches.
+- Tournament participation.
+- Match history.
+- Wins and losses.
+- Total eliminations where supported.
+- Competitive ranking.
+- Achievement badges.
+- Tournament awards.
+- Recent activity.
+
+## Player features
+
+- Join team.
+- Apply to join team.
+- Accept or reject team invitations.
+- Follow other players.
+- View player comparisons.
+- View player rankings.
+- View match statistics.
+- View tournament history.
+- Receive notifications.
+
+Protect personal information and allow users to configure profile visibility.
+
+---
+
+# PART 6: TEAM MANAGEMENT
+
+Build a professional team management system.
+
+## Team creation
+
+Fields:
+
+- Team name.
+- Team logo.
+- Team banner.
+- Game.
+- Country.
+- Region.
+- Description.
+- Team social links.
+- Owner.
+- Captain.
+- Team contact information.
+
+## Team features
+
+- Team roster management.
+- Player invitations.
+- Player applications.
+- Team ownership transfer.
+- Team captain assignment.
+- Player role assignment.
+- Substitute players.
+- Team achievements.
+- Team statistics.
+- Team ranking.
+- Tournament history.
+- Team activity feed.
+
+## Roster management
+
+- Configure minimum and maximum roster size per game.
+- Define starters and substitutes.
+- Lock rosters before tournaments.
+- Prevent unauthorized roster changes during active competitions.
+- Maintain roster history.
+- Validate player eligibility.
+
+## Team dashboard
+
+Show:
+
+- Total tournaments.
+- Tournament wins.
+- Match wins.
+- Match losses.
+- Total points.
+- Current ranking.
+- Active roster.
+- Upcoming matches.
+- Recent performance.
+
+---
+
+# PART 7: TOURNAMENT MANAGEMENT
+
+This is the core platform module.
+
+Allow organizers to create fully configurable tournaments.
+
+## Tournament creation wizard
+
+Step 1: Basic information
+
+- Tournament title.
+- Description.
+- Game.
+- Tournament logo.
+- Banner.
+- Organizer.
+- Region.
+- Platform.
+- Tournament category.
+
+Step 2: Competition settings
+
+- Solo.
+- Duo.
+- Trio.
+- Squad.
+- Team versus team.
+- Custom format.
+
+Step 3: Tournament format
+
+Support:
+
+- Single elimination.
+- Double elimination.
+- Round robin.
+- Swiss system.
+- Group stage.
+- Group stage followed by playoffs.
+- League format.
+- Battle royale multi-round format.
+- Custom multi-stage competitions.
+
+Step 4: Registration
+
+- Maximum participants.
+- Minimum participants.
+- Registration start.
+- Registration deadline.
+- Entry fee.
+- Free entry.
+- Team eligibility.
+- Player eligibility.
+- Roster requirements.
+- Reserve slots.
+- Waiting list.
+
+Step 5: Prize pool
+
+- Total prize pool.
+- First place reward.
+- Second place reward.
+- Third place reward.
+- Additional prizes.
+- Currency.
+- Prize distribution conditions.
+
+Step 6: Rules
+
+- Tournament rules.
+- Match rules.
+- Scoring rules.
+- Disqualification conditions.
+- Late arrival policy.
+- Dispute policy.
+- Fair-play policy.
+
+Step 7: Publication
+
+- Draft.
+- Private.
+- Public.
+- Registration open.
+- Registration closed.
+- Published.
+
+The organizer must be able to preview the tournament before publishing.
+
+---
+
+# PART 8: REGISTRATION SYSTEM
+
+Implement complete tournament registration.
+
+## Individual registration
+
+- Select tournament.
+- Verify eligibility.
+- Complete required game profile.
+- Accept tournament rules.
+- Complete payment if required.
+- Submit registration.
+
+## Team registration
+
+- Select team.
+- Verify team eligibility.
+- Validate roster.
+- Select starters and substitutes.
+- Confirm participation.
+- Submit payment if required.
+
+## Organizer controls
+
+- Approve applications.
+- Reject applications.
+- Request corrections.
+- Manage waiting lists.
+- Confirm payments.
+- Lock registration.
+- Export participant lists.
+
+Prevent duplicate registrations.
+
+Use database transactions to prevent overbooking when multiple users register simultaneously.
+
+---
+
+# PART 9: BRACKET GENERATION ENGINE
+
+Create a reliable tournament bracket generation system.
+
+## Single elimination
+
+- Automatically generate rounds.
+- Assign participants.
+- Support byes.
+- Advance winners.
+- Generate semifinals and finals.
+- Handle withdrawals.
+
+## Double elimination
+
+- Winners bracket.
+- Losers bracket.
+- Drop-down progression.
+- Grand final.
+- Reset final when required by tournament rules.
+
+## Round robin
+
+- Generate fixtures.
+- Prevent duplicate pairings.
+- Balance home and away assignments where relevant.
+- Calculate standings.
+
+## Swiss system
+
+- Generate rounds.
+- Match participants using standings and pairing rules.
+- Avoid repeat pairings where possible.
+- Handle withdrawals and byes.
+
+## Group stage
+
+- Create groups.
+- Distribute participants.
+- Generate group matches.
+- Calculate group standings.
+- Qualify top teams for playoffs.
+
+## Bracket visualization
+
+Create an interactive visual bracket.
+
+Users should be able to:
+
+- Zoom in and out.
+- Navigate rounds.
+- View match details.
+- View participant information.
+- View winners.
+- View match schedules.
+- View match status.
+
+The bracket must update when results are verified.
+
+Do not allow the bracket to advance a participant based on unverified results.
+
+---
+
+# PART 10: MATCH MANAGEMENT
+
+Create a complete match management module.
+
+## Match creation
+
+- Tournament.
+- Round.
+- Group.
+- Participants.
+- Scheduled date.
+- Scheduled time.
+- Time zone.
+- Match location or online room.
+- Assigned referee.
+- Match rules.
+- Match format.
+- Match status.
+
+## Match statuses
+
+- Scheduled.
+- Ready.
+- Live.
+- Pending Result.
+- Under Review.
+- Completed.
+- Disputed.
+- Cancelled.
+- Postponed.
+
+## Match details page
+
+Display:
+
+- Participants.
+- Team logos.
+- Player rosters.
+- Match schedule.
+- Match location.
+- Referee.
+- Match rules.
+- Scoreboard.
+- Result history.
+- Evidence submissions.
+- Discussion and announcements.
+
+## Match operations
+
+- Reschedule matches.
+- Assign referees.
+- Publish room details securely.
+- Notify participants.
+- Record match results.
+- Handle no-shows.
+- Record forfeits.
+- Cancel matches.
+- Reopen results when authorized.
+
+Sensitive room credentials must only be visible to eligible participants.
+
+---
+
+# PART 11: LIVE SCOREBOARD
+
+Develop a real-time scoreboard.
+
+Use Laravel broadcasting and WebSockets.
+
+## Features
+
+- Live score updates.
+- Match status updates.
+- Team rankings.
+- Player statistics.
+- Round-by-round scores.
+- Placement points.
+- Elimination points.
+- Total points.
+- Live match timer where appropriate.
+- Recent event feed.
+
+## Battle royale scoring example
+
+Create a configurable scoring system.
+
+Example scoring configuration:
+
+- First place: 15 points.
+- Second place: 12 points.
+- Third place: 10 points.
+- Each elimination: 1 point.
+
+These values must be editable by tournament organizers.
+
+Calculate:
+
+Total points = Placement points + Elimination points.
+
+Support multiple matches and rounds.
+
+## Live scoreboard display
+
+Create a dedicated full-screen scoreboard suitable for tournament broadcasts.
+
+Support:
+
+- Desktop screens.
+- Large displays.
+- Mobile screens.
+- Broadcast overlays.
+
+Provide a read-only public scoreboard endpoint with access restrictions for private tournaments.
+
+---
+
+# PART 12: RESULTS AND VERIFICATION
+
+Implement a reliable result verification workflow.
+
+## Result submission
+
+Authorized captains, players, or referees can submit:
+
+- Match score.
+- Match winner.
+- Player statistics.
+- Placement.
+- Eliminations.
+- Screenshots.
+- Match evidence.
+- Additional notes.
+
+## Verification workflow
+
+1. Result submitted.
+2. Opposing participant notified.
+3. Opponent accepts or disputes.
+4. Referee reviews evidence if necessary.
+5. Referee approves or rejects.
+6. Final result is locked.
+7. Bracket and standings are updated.
+8. Participants receive notifications.
+
+## Result protection
+
+- Maintain result history.
+- Record who submitted results.
+- Record who verified results.
+- Record changes.
+- Prevent unauthorized result editing.
+- Require administrator or referee permissions to reopen finalized results.
+
+---
+
+# PART 13: DISPUTE MANAGEMENT
+
+Create a full dispute management system.
+
+Players and teams can dispute:
+
+- Incorrect scores.
+- Wrong match outcomes.
+- Player eligibility.
+- Roster violations.
+- No-show incidents.
+- Rule violations.
+- Evidence inconsistencies.
+
+Dispute features:
+
+- Dispute title.
+- Description.
+- Category.
+- Related tournament.
+- Related match.
+- Submitted evidence.
+- Attachments.
+- Assigned referee.
+- Discussion.
+- Status.
+- Final decision.
+- Resolution notes.
+
+Statuses:
+
+- Submitted.
+- Under Review.
+- Waiting for Evidence.
+- Resolved.
+- Rejected.
+- Escalated.
+
+Maintain a complete audit trail.
+
+---
+
+# PART 14: RANKINGS AND LEADERBOARDS
+
+Build a competitive ranking engine.
+
+## Global rankings
+
+- Top players.
+- Top teams.
+- Top organizers.
+- Top games.
+- Country rankings.
+- Regional rankings.
+
+## Tournament rankings
+
+- Tournament standings.
+- Group standings.
+- Playoff standings.
+- Final placements.
+
+## Player statistics
+
+- Matches played.
+- Wins.
+- Losses.
+- Win percentage.
+- Tournament participation.
+- Tournament victories.
+- Eliminations where supported.
+- MVP awards.
+
+## Team statistics
+
+- Matches played.
+- Wins.
+- Losses.
+- Win percentage.
+- Tournament titles.
+- Total points.
+- Current ranking.
+
+Implement configurable ranking algorithms.
+
+Use rating systems such as Elo as an optional feature for supported head-to-head competitions.
+
+Rankings must recalculate correctly after verified result changes.
+
+---
+
+# PART 15: PRIZE POOL AND PAYMENT MANAGEMENT
+
+Create a complete prize and payment management module.
+
+## Entry fees
+
+Support:
+
+- Free registration.
+- Paid registration.
+- Team entry fee.
+- Individual entry fee.
+- Refund policies.
+- Payment verification.
+
+## Payment integrations
+
+Build a modular payment gateway architecture.
+
+Prepare adapters for:
+
+- Stripe.
+- PayPal.
+- Regional payment providers.
+- Manual bank transfer verification.
+
+Do not hardcode payment credentials.
+
+## Prize distribution
+
+- Configure prize distribution percentages.
+- Record prize allocation.
+- Track pending payments.
+- Track completed payments.
+- Upload payment evidence.
+- Record payout dates.
+- Manage refund requests.
+- Maintain transaction history.
+
+Do not automatically claim a payout was completed until a payment provider confirms it or an authorized administrator verifies it.
+
+If prize money is handled, implement appropriate legal, tax, age, and regional compliance controls.
+
+---
+
+# PART 16: SPONSORSHIP MANAGEMENT
+
+Build a sponsor and advertising management module.
+
+## Sponsor profiles
+
+- Company name.
+- Logo.
+- Website.
+- Description.
+- Contact details.
+- Sponsorship category.
+
+## Sponsorship packages
+
+- Title sponsor.
+- Platinum sponsor.
+- Gold sponsor.
+- Silver sponsor.
+- Official partner.
+- Media partner.
+
+## Sponsor management
+
+- Sponsorship applications.
+- Approval workflow.
+- Contract details.
+- Campaign periods.
+- Tournament sponsorship.
+- Logo placement.
+- Banner placement.
+- Campaign performance.
+
+## Advertising
+
+Allow administrators to manage:
+
+- Homepage advertisements.
+- Tournament banners.
+- Sponsor placements.
+- Promotional campaigns.
+
+Provide impression and click tracking with privacy-conscious analytics.
+
+---
+
+# PART 17: STREAMING AND BROADCAST SYSTEM
+
+Integrate tournament broadcasting capabilities.
+
+## Streaming integrations
+
+Prepare integration for:
+
+- YouTube Live.
+- Twitch.
+- Other configurable streaming providers.
+
+Features:
+
+- Stream URL.
+- Stream title.
+- Stream thumbnail.
+- Tournament association.
+- Match association.
+- Broadcast schedule.
+- Embedded live stream.
+- Stream status.
+
+## Broadcast overlay
+
+Create a browser-based overlay compatible with OBS Studio.
+
+Overlay elements:
+
+- Tournament logo.
+- Team logos.
+- Player names.
+- Match score.
+- Round information.
+- Live standings.
+- Match timer.
+- Sponsor logos.
+
+Provide a secure, read-only overlay URL.
+
+Support customizable themes and layouts.
+
+---
+
+# PART 18: NOTIFICATION AND COMMUNICATION SYSTEM
+
+Implement:
+
+- In-app notifications.
+- Email notifications.
+- Optional SMS integration.
+
+Notification events:
+
+- Registration confirmation.
+- Registration approval.
+- Registration rejection.
+- Team invitation.
+- Team application.
+- Match scheduled.
+- Match rescheduled.
+- Match starting.
+- Result submitted.
+- Result disputed.
+- Result verified.
+- Tournament announcement.
+- Prize payment update.
+- Dispute resolution.
+
+Create:
+
+- Tournament announcement center.
+- Team messaging.
+- Match discussion.
+- Organizer announcements.
+- Notification preferences.
+
+Implement message permissions and anti-spam rate limits.
+
+---
+
+# PART 19: ADMINISTRATION DASHBOARD
+
+Build a comprehensive super-admin panel.
+
+## Dashboard analytics
+
+- Total users.
+- Active users.
+- Registered players.
+- Registered teams.
+- Total tournaments.
+- Active tournaments.
+- Completed tournaments.
+- Total matches.
+- Pending results.
+- Open disputes.
+- Platform revenue.
+- Payment statistics.
+
+## User administration
+
+- Search users.
+- Filter users.
+- View account details.
+- Suspend users.
+- Restore users.
+- Change authorized roles.
+- View user activity.
+- Review reports.
+
+## Tournament administration
+
+- Review tournaments.
+- Approve tournaments if moderation is enabled.
+- Suspend tournaments.
+- Edit platform-level settings.
+- Resolve escalated disputes.
+- Monitor match activity.
+
+## Platform configuration
+
+- Site name.
+- Branding.
+- Supported games.
+- Default time zone.
+- Supported currencies.
+- Registration rules.
+- File upload limits.
+- Notification settings.
+- Payment configurations.
+- Maintenance mode.
+
+---
+
+# PART 20: ORGANIZER ANALYTICS
+
+Give organizers their own analytics dashboard.
+
+Show:
+
+- Total tournaments organized.
+- Total participants.
+- Registered teams.
+- Completed matches.
+- Tournament completion rate.
+- Registration trends.
+- Participant locations.
+- Entry fee revenue.
+- Prize distribution.
+- Sponsor performance.
+
+Allow CSV and PDF exports.
+
+---
+
+# PART 21: SEARCH AND DISCOVERY
+
+Implement global search.
+
+Search:
+
+- Players.
+- Teams.
+- Tournaments.
+- Games.
+- Organizers.
+- Matches.
+
+Implement:
+
+- Search suggestions.
+- Filters.
+- Sorting.
+- Pagination.
+- Search history.
+- Shareable filtered URLs.
+
+Use database indexes and efficient queries.
+
+---
+
+# PART 22: API ARCHITECTURE
+
+Use versioned REST APIs.
+
+Example routes:
+
+Authentication:
+- POST /api/v1/register
+- POST /api/v1/login
+- POST /api/v1/logout
+- GET /api/v1/me
+
+Players:
+- GET /api/v1/players
+- GET /api/v1/players/{id}
+- PUT /api/v1/players/profile
+
+Teams:
+- GET /api/v1/teams
+- POST /api/v1/teams
+- GET /api/v1/teams/{id}
+- POST /api/v1/teams/{id}/invite
+- POST /api/v1/teams/{id}/applications
+
+Games:
+- GET /api/v1/games
+- GET /api/v1/games/{id}
+
+Tournaments:
+- GET /api/v1/tournaments
+- POST /api/v1/tournaments
+- GET /api/v1/tournaments/{id}
+- PUT /api/v1/tournaments/{id}
+- POST /api/v1/tournaments/{id}/publish
+- POST /api/v1/tournaments/{id}/register
+
+Brackets:
+- GET /api/v1/tournaments/{id}/bracket
+- POST /api/v1/tournaments/{id}/generate-bracket
+
+Matches:
+- GET /api/v1/matches
+- GET /api/v1/matches/{id}
+- POST /api/v1/matches/{id}/result
+- POST /api/v1/matches/{id}/verify
+- POST /api/v1/matches/{id}/dispute
+
+Rankings:
+- GET /api/v1/rankings/players
+- GET /api/v1/rankings/teams
+- GET /api/v1/rankings/games
+
+Reports:
+- GET /api/v1/reports/tournaments
+- GET /api/v1/reports/organizer
+
+Admin:
+- GET /api/v1/admin/dashboard
+- GET /api/v1/admin/users
+- GET /api/v1/admin/tournaments
+- GET /api/v1/admin/analytics
+
+Implement:
+
+- Request validation.
+- Authentication.
+- Role authorization.
+- API rate limiting.
+- Pagination.
+- Consistent JSON responses.
+- API error handling.
+- API documentation using OpenAPI or Swagger.
+
+---
+
+# PART 23: DATABASE DESIGN
+
+Use MySQL 8 with a normalized relational database.
+
+Create appropriate tables including:
+
+Core:
+- users
+- roles
+- permissions
+- model_has_roles
+- model_has_permissions
+- user_profiles
+- user_social_links
+
+Gaming:
+- games
+- game_platforms
+- game_rules
+- game_scoring_configs
+- game_player_fields
+
+Teams:
+- teams
+- team_members
+- team_invitations
+- team_applications
+- team_roster_history
+- team_achievements
+
+Tournaments:
+- tournaments
+- tournament_stages
+- tournament_groups
+- tournament_registrations
+- tournament_participants
+- tournament_rules
+- tournament_prize_distributions
+- tournament_announcements
+
+Matches:
+- matches
+- match_participants
+- match_rounds
+- match_scores
+- match_results
+- match_evidence
+- match_referees
+- match_events
+- result_verifications
+
+Competition:
+- brackets
+- bracket_nodes
+- bracket_advancements
+- standings
+- player_statistics
+- team_statistics
+- rankings
+- ranking_history
+
+Operations:
+- disputes
+- dispute_messages
+- dispute_evidence
+- referee_reports
+- audit_logs
+- notifications
+- notification_preferences
+
+Financial:
+- payment_transactions
+- entry_fee_payments
+- refunds
+- prize_payouts
+- subscriptions
+- subscription_plans
+
+Business:
+- sponsors
+- sponsorship_packages
+- sponsorship_applications
+- tournament_sponsors
+- advertising_campaigns
+- advertisement_events
+
+Broadcast:
+- streams
+- broadcast_overlays
+- stream_events
+
+Platform:
+- system_settings
+- media_files
+- activity_logs
+- reports
+
+Include:
+
+- Foreign keys.
+- Composite indexes.
+- Unique constraints.
+- Proper timestamps.
+- Soft deletes where appropriate.
+- Database migrations.
+- Factories.
+- Seeders.
+
+Do not store calculated standings as the only source of truth. Maintain verified match results and provide reliable recalculation mechanisms.
+
+Use transactions when generating brackets, confirming results, processing registrations, and distributing tournament standings.
+
+---
+
+# PART 24: REAL-TIME FUNCTIONALITY
+
+Implement real-time updates through WebSockets.
+
+Events:
+
+- MatchStarted.
+- MatchScoreUpdated.
+- MatchCompleted.
+- ResultSubmitted.
+- ResultVerified.
+- TournamentUpdated.
+- BracketUpdated.
+- StandingsUpdated.
+- ParticipantRegistered.
+- DisputeCreated.
+
+Real-time screens:
+
+- Live match scoreboard.
+- Tournament bracket.
+- Tournament dashboard.
+- Team dashboard.
+- Referee dashboard.
+- Public spectator page.
+
+Use private channels for sensitive tournament and team information.
+
+Use public channels only for information intended for spectators.
+
+---
+
+# PART 25: DESIGN AND USER EXPERIENCE
+
+Create a premium esports platform design.
+
+## Design direction
+
+Use a modern competitive gaming aesthetic.
+
+- Dark navy and charcoal surfaces.
+- Subtle electric blue accents.
+- Purple accent elements where appropriate.
+- Clear white and muted text.
+- Professional typography.
+- High-quality game and tournament artwork.
+- Clean cards.
+- Subtle gradients.
+- Modern tables.
+- Interactive charts.
+- Smooth animations.
+- Consistent spacing.
+- Excellent responsive layouts.
+
+Do not make every component excessively colorful.
+
+Avoid clutter and excessive glowing effects.
+
+The interface must look like a professional esports SaaS product, not a generic admin template.
+
+## Main public navigation
+
+- Home.
+- Tournaments.
+- Games.
+- Teams.
+- Players.
+- Rankings.
+- Live Matches.
+- News.
+- About.
+
+## Player navigation
+
+- Overview.
+- My Profile.
+- My Team.
+- My Tournaments.
+- My Matches.
+- Statistics.
+- Achievements.
+- Notifications.
+- Settings.
+
+## Organizer navigation
+
+- Overview.
+- My Tournaments.
+- Create Tournament.
+- Registrations.
+- Brackets.
+- Matches.
+- Referees.
+- Results.
+- Disputes.
+- Sponsors.
+- Analytics.
+- Settings.
+
+## Admin navigation
+
+- Dashboard.
+- Users.
+- Games.
+- Teams.
+- Tournaments.
+- Matches.
+- Payments.
+- Sponsors.
+- Reports.
+- Moderation.
+- System Settings.
+- Audit Logs.
+
+Every page must have meaningful functionality.
+
+---
+
+# PART 26: TESTING AND QUALITY ASSURANCE
+
+Implement comprehensive automated testing.
+
+## Backend testing
+
+- Authentication.
+- Authorization.
+- Team creation.
+- Team invitations.
+- Tournament creation.
+- Tournament registration.
+- Registration capacity limits.
+- Duplicate registration prevention.
+- Bracket generation.
+- Match scheduling.
+- Result submission.
+- Result verification.
+- Dispute workflows.
+- Ranking calculations.
+- Payment processing.
+- Prize distribution.
+
+## Frontend testing
+
+- Component rendering.
+- Form validation.
+- Navigation.
+- Role-based page access.
+- API integration.
+- Responsive layouts.
+- Live scoreboard updates.
+
+## Performance testing
+
+- Large tournament brackets.
+- High registration traffic.
+- Concurrent registrations.
+- Concurrent score submissions.
+- Live scoreboard broadcasting.
+- Database query optimization.
+
+Use realistic test data and automated test fixtures.
+
+---
+
+# PART 27: SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure password hashing.
+- Email verification.
+- Optional two-factor authentication.
+- CSRF protection.
+- XSS prevention.
+- SQL injection prevention.
+- API rate limiting.
+- Secure file uploads.
+- Role-based access control.
+- Secure session handling.
+- Private storage for evidence.
+- Signed download URLs.
+- Payment webhook signature verification.
+- Audit logging.
+- Input validation.
+- Restricted administrative actions.
+
+Prevent:
+
+- Unauthorized tournament modification.
+- Unauthorized result modification.
+- Duplicate prize payouts.
+- Team roster manipulation during locked periods.
+- Registration race conditions.
+- Unauthorized evidence access.
+- Score manipulation.
+- Privilege escalation.
+
+Every sensitive operation must be logged.
+
+---
+
+# PART 28: DEPLOYMENT AND INFRASTRUCTURE
+
+Prepare the application for real cloud hosting.
+
+Requirements:
+
+- React production build.
+- Laravel production backend.
+- Python service deployment where needed.
+- MySQL production database.
+- Redis.
+- Queue workers.
+- Scheduled tasks.
+- WebSocket server.
+- Nginx reverse proxy.
+- SSL certificate configuration.
+- Cloud media storage.
+- Automated database backups.
+- Application logging.
+- Error monitoring.
+
+Support deployment to Ubuntu VPS and cloud providers.
+
+Provide complete setup documentation.
+
+Docker must be optional, not mandatory.
+
+---
+
+# PART 29: PROJECT DIRECTORY STRUCTURE
+
+Use a monorepo structure:
+
+arena-x/
+|
+|-- frontend/
+|   |-- src/
+|       |-- components/
+|       |-- pages/
+|       |-- layouts/
+|       |-- modules/
+|       |-- hooks/
+|       |-- services/
+|       |-- context/
+|       |-- types/
+|       |-- utils/
+|
+|-- backend/
+|   |-- app/
+|   |-- bootstrap/
+|   |-- config/
+|   |-- database/
+|   |-- routes/
+|   |-- tests/
+|
+|-- services/
+|   |-- statistics/
+|       |-- app/
+|       |-- tests/
+|
+|-- deployment/
+|   |-- nginx/
+|   |-- supervisor/
+|   |-- docker/
+|
+|-- documentation/
+|   |-- INSTALLATION.md
+|   |-- DATABASE.md
+|   |-- API.md
+|   |-- DEPLOYMENT.md
+|   |-- USER_GUIDE.md
+|   |-- SECURITY.md
+|
+|-- README.md
+|-- .env.example
+
+---
+
+# PART 30: IMPLEMENTATION ROADMAP
+
+Do not attempt to implement everything in one uncontrolled code-generation operation.
+
+Develop the application in phases.
+
+PHASE 1 — Foundation
+- Project setup.
+- Database configuration.
+- Authentication.
+- Role and permission management.
+- Main application layout.
+- Public homepage.
+
+PHASE 2 — Gaming Ecosystem
+- Game management.
+- Player profiles.
+- Team creation.
+- Team membership.
+- Team invitations.
+- Player statistics.
+
+PHASE 3 — Tournament Engine
+- Tournament creation.
+- Tournament configuration.
+- Registration.
+- Eligibility checks.
+- Payment records.
+- Registration management.
+
+PHASE 4 — Competition Engine
+- Single elimination.
+- Double elimination.
+- Round robin.
+- Swiss.
+- Group stages.
+- Bracket visualization.
+- Standings calculations.
+
+PHASE 5 — Match Operations
+- Match creation.
+- Match scheduling.
+- Referee assignment.
+- Result submission.
+- Result verification.
+- Disputes.
+- Evidence management.
+
+PHASE 6 — Live Competition
+- WebSocket infrastructure.
+- Live scoreboard.
+- Real-time brackets.
+- Live standings.
+- Public spectator pages.
+- Broadcast overlays.
+
+PHASE 7 — Competitive Ecosystem
+- Player rankings.
+- Team rankings.
+- Achievements.
+- Statistics.
+- Tournament history.
+- Leaderboards.
+
+PHASE 8 — Business Operations
+- Payments.
+- Prize management.
+- Sponsors.
+- Advertisements.
+- Organizer analytics.
+- Subscription infrastructure.
+
+PHASE 9 — Administration
+- Super-admin dashboard.
+- User moderation.
+- Tournament moderation.
+- Financial monitoring.
+- System settings.
+- Audit logs.
+
+PHASE 10 — Finalization
+- Automated tests.
+- Security testing.
+- Performance optimization.
+- UI/UX refinement.
+- Production deployment.
+- Documentation.
+
+---
+
+# PART 31: IMPORTANT DEVELOPMENT RULES
+
+1. Build actual working functionality.
+2. Never use hardcoded dashboard statistics.
+3. Never use fake tournament results as production data.
+4. Never create buttons without working actions.
+5. Do not skip database integration.
+6. Do not put all business logic in controllers.
+7. Use service classes for complex operations.
+8. Use database transactions for critical competition operations.
+9. Use events and background jobs where appropriate.
+10. Follow SOLID principles and maintainable coding practices.
+11. Implement proper exception handling.
+12. Validate every user input.
+13. Make the platform responsive.
+14. Maintain a consistent UI design system.
+15. Do not break existing functionality when adding modules.
+16. Do not leave unfinished placeholder pages.
+17. Provide seed data for development and testing.
+18. Keep the core platform functional without paid third-party APIs.
+19. Document any integration that requires external credentials.
+20. Test every major module before moving to the next phase.
+
+If the project is too large for one development session, maintain a DEVELOPMENT_PROGRESS.md file.
+
+After completing every phase:
+- List completed features.
+- List outstanding features.
+- Record tests executed.
+- Record known issues.
+- Update DEVELOPMENT_PROGRESS.md.
+
+Do not falsely claim that a feature is complete when it is only partially implemented.
+
+---
+
+# FINAL ACCEPTANCE CRITERIA
+
+The platform is considered complete only when:
+
+- Users can register and authenticate.
+- Players can create profiles.
+- Teams can be created and managed.
+- Organizers can create tournaments.
+- Players and teams can register.
+- Tournament brackets can be generated correctly.
+- Matches can be scheduled.
+- Referees can manage assigned matches.
+- Results can be submitted and verified.
+- Verified results update brackets and standings.
+- Spectators can follow live competitions.
+- Players and teams have working statistics and rankings.
+- Disputes can be submitted and resolved.
+- Organizers can manage prize pools and sponsors.
+- Administrators can control the entire platform.
+- All major features work with real database records.
+- The application passes its automated tests.
+- The application can be deployed to a production server.
+
+START NOW.
+
+First inspect the development environment, create the project structure, prepare the database schema, and write the detailed implementation plan.
+
+Then begin Phase 1 and continue implementing the complete platform phase by phase.
+
+The final result must be a professional, scalable, secure, commercially usable esports tournament management ecosystem named ARENA X.
